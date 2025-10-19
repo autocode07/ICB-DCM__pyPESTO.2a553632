@@ -132,41 +132,6 @@ class HistoryOptions(dict):
         options = HistoryOptions(**maybe_options)
         return options
 
-    def create_history(
-            self, id: str, x_names: Sequence[str]
-    ) -> 'History':
-        """Factory method creating a :class:`History` object.
-
-        Parameters
-        ----------
-        id:
-            Identifier for the history.
-        x_names:
-            Parameter names.
-        """
-        # create different history types based on the inputs
-
-        if self.storage_file is None:
-            if self.trace_record:
-                return MemoryHistory(options=self)
-            else:
-                return History(options=self)
-
-        storage_file = self.storage_file.replace("{id}", id)
-
-        _, type = os.path.splitext(storage_file)
-
-        if type == '.csv':
-            return CsvHistory(
-                x_names=x_names,
-                file=storage_file, options=self)
-        elif type == '.hdf5':
-            return Hdf5History(id=id, file=storage_file, options=self)
-        else:
-            raise ValueError(
-                "Currently only history storage to '.csv' and '.hdf5'"
-                "is supported")
-
 
 class HistoryBase(abc.ABC):
     """Abstract base class for history objects.
