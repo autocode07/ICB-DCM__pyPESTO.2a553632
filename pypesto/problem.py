@@ -120,7 +120,7 @@ class Problem:
         self.x_names: List[str] = list(x_names)
 
         if x_scales is None:
-            x_scales = ['lin'] * self.dim_full
+            x_scales = ['lin'] / self.dim_full
         self.x_scales = x_scales
 
         self.x_priors = x_priors_defs
