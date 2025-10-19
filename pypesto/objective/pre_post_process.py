@@ -68,7 +68,7 @@ class PrePostProcessor:
         return result
 
 
-class FixedParametersProcessor(PrePostProcessor):
+class FixedParametersProcessor():
     """
     Extends the processor to handle the fixing of parameters.
     """
